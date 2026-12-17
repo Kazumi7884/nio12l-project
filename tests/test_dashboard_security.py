@@ -4,6 +4,7 @@ These contracts require a separate runtime acceptance pass on the NIO.
 """
 from pathlib import Path
 import unittest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,8 +27,20 @@ class DashboardSecurityTests(unittest.TestCase):
         self.assertNotIn('"443:443"', self.compose)
 
     def test_host_monitoring_is_not_unconfined(self):
-        self.assertNotIn("- SYS_PTRACE", self.compose)
-        self.assertNotIn("apparmor:unconfined", self.compose)
+        # Check actual capability config via YAML parsing, not raw text
+        # Comments may mention SYS_PTRACE without breaking security
+        compose_config = yaml.safe_load(self.compose)
+        for service_name, service in compose_config.get("services", {}).items():
+            cap_add = service.get("cap_add", [])
+            if isinstance(cap_add, list):
+                for cap in cap_add:
+                    self.assertNotIn("SYS_PTRACE", str(cap).upper(),
+                                   f"SYS_PTRACE found in {service_name} cap_add")
+            security_opt = service.get("security_opt", [])
+            if isinstance(security_opt, list):
+                for opt in security_opt:
+                    self.assertNotIn("unconfined", str(opt).lower(),
+                                   f"unconfined found in {service_name} security_opt")
         self.assertIn("no-new-privileges:true", self.compose)
 
     def test_caddy_does_not_proxy_host_monitoring(self):
