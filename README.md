@@ -1,6 +1,10 @@
 # README.md — Radxa NIO 12L AI Workstation
 # A zero-custom-code setup using existing GitHub open-source tools
 
+> **Status: legacy / dashboard-only.** This repo provides a dashboard-only setup for the Radxa NIO 12L (Homepage + Netdata + Caddy). The authoritative NIO provisioning and always-on services (Pi-hole/Hagezi DNS, SearXNG, Beszel, Traefik, Sablier, Homarr, systemd timers) now live in **[radxa-setup](https://github.com/Kazumi7884/radxa-setup)**. AI infrastructure (gateway, workers, routing, qualification) lives in **[local-ai](https://github.com/Kazumi7884/local-ai)**. FOSSLife (life plane + AI governance) is at **[FOSSLife](https://github.com/Kazumi7884/FOSSLife)**. This repo is kept for reference/history only; new work should use radxa-setup.
+
+---
+
 # Radxa NIO 12L AI Workstation
 
 A complete, feature-rich setup for the **Radxa NIO 12L** (MediaTek MT8395 / Genio 1200)
